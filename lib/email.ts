@@ -14,6 +14,8 @@ export type EmailContent = {
   preheader: string;
   heading: string;
   paragraphs: string[];
+  /** A sign-in code, shown large enough to read across a desk. */
+  code?: string;
   details?: { label: string; value: string }[];
   cta?: { label: string; href: string };
   /** Small grey line under the button, e.g. "Due Sep 30". */
@@ -42,6 +44,9 @@ export function renderEmail(content: EmailContent) {
         `<p style="margin:0 0 16px;font:400 16px/1.6 ${font};color:${INK};white-space:pre-line">${escapeHtml(p)}</p>`,
     )
     .join("");
+  const code = content.code
+    ? `<p style="margin:4px 0 20px;font:600 34px/1.2 ${font};letter-spacing:.16em;color:${INK}">${escapeHtml(content.code)}</p>`
+    : "";
   const details = content.details?.length
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid ${LINE}">${content.details.map(({ label, value }) => `<tr><td width="32%" valign="top" style="padding:10px 12px 10px 0;border-bottom:1px solid ${LINE};font:500 13px/1.5 ${font};color:${MUTED}">${escapeHtml(label)}</td><td valign="top" style="padding:10px 0;border-bottom:1px solid ${LINE};font:500 14px/1.5 ${font};color:${INK};overflow-wrap:anywhere;word-break:break-word">${escapeHtml(value)}</td></tr>`).join("")}</table>`
     : "";
@@ -66,7 +71,7 @@ export function renderEmail(content: EmailContent) {
     </td></tr>
     <tr><td style="background:#ffffff;border:1px solid ${LINE};border-radius:8px;padding:32px 28px">
       <h1 style="margin:0 0 16px;font:700 24px/1.25 ${font};letter-spacing:-0.01em;color:${INK}">${escapeHtml(content.heading)}</h1>
-      ${paragraphs}${details}${cta}${footnote}
+      ${paragraphs}${code}${details}${cta}${footnote}
     </td></tr>
     <tr><td style="padding:20px 4px 0;font:400 12px/1.6 ${font};color:${MUTED}">
       UnBusy<br>
@@ -80,6 +85,7 @@ export function renderEmail(content: EmailContent) {
     content.heading,
     "",
     ...content.paragraphs,
+    ...(content.code ? ["", content.code] : []),
     ...(content.details?.map(({ label, value }) => `${label}: ${value}`) ?? []),
     ...(content.cta ? ["", `${content.cta.label}: ${content.cta.href}`] : []),
     ...(content.footnote ? ["", content.footnote] : []),

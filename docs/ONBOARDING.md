@@ -67,8 +67,8 @@ answers, brand kit with swatches and files, access status, kickoff choice.
 Printable.
 
 ## 4. Automation
-- Welcome email on start; reminders to the client after 2 days idle
-  (max 3, spaced 3 days); staff alert after 5 days idle.
+- Welcome email on start; staff alert after 5 days idle. The client gets no
+  automatic reminders (since 2026-12-25).
 - Staff alerted instantly when the recap is flagged, and when onboarding
   completes (with a link to the brief).
 - On completion: SKOX to-dos "Review the project brief" and "Confirm delivery

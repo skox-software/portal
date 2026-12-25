@@ -66,19 +66,8 @@ export function canSkip(key: StepKey) {
   return !ALL.find((s) => s.key === key)?.required;
 }
 
-/** Days since a timestamp, for "stuck" flags and reminders. */
+/** Days since a timestamp, for "stuck" flags. */
 export function idleDays(last: Date | null | undefined, now: Date = new Date()) {
   if (!last) return null;
   return Math.floor((now.getTime() - last.getTime()) / 86_400_000);
-}
-
-/** Should the client get a nudge? At most 3, two days idle, three days apart. */
-export function shouldRemind(
-  o: { status: string; lastActivityAt: Date | null; createdAt: Date; lastRemindedAt: Date | null; remindersSent: number },
-  now: Date = new Date(),
-) {
-  if (o.status === "completed" || o.remindersSent >= 3) return false;
-  const idle = idleDays(o.lastActivityAt ?? o.createdAt, now) ?? 0;
-  const sinceReminder = idleDays(o.lastRemindedAt, now);
-  return idle >= 2 && (sinceReminder === null || sinceReminder >= 3);
 }

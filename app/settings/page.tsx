@@ -49,7 +49,7 @@ export default async function SettingsPage({
                   <span className="muted small"> · {ROLE_LABEL[m.role]}</span>
                   <br />
                   <span className="small muted">
-                    Progress updates, new files, ideas and the Friday recap. Untick to only get emails that need you to act.
+                    Progress updates, new files and ideas. Untick to only get emails that need you to act.
                   </span>
                 </span>
               </label>

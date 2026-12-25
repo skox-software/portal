@@ -158,7 +158,7 @@ export default async function OnboardPage({
                 <li>Attach the agreement PDF and the deposit. Nothing is sent yet.</li>
                 <li>Send one welcome email. Their first step is signing and paying, while the decision is fresh.</li>
                 <li>Then a calm setup: details, team, project questions, brand kit, access and kickoff booking. Skipped items become to-dos.</li>
-                <li>Gentle reminders if they pause. You get the brief the moment they finish.</li>
+                <li>You get a heads-up if they pause, and the brief the moment they finish.</li>
               </ol>
               <p className="small muted" style={{ marginTop: 10 }}>
                 Best timing: the same day they say yes, ideally within the hour.

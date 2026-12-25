@@ -26,11 +26,10 @@ milestones, delivery date with reasons, tasks, weekly updates, audit log.
   design (Change / Must fix / Love it); approvers approve or request changes.
 - **Documents & e-signature**: PDF sent to named signers, typed-name signature
   with consent, IP/device/time recorded, SHA-256 fingerprint checked at signing,
-  signed copy with a signature certificate. Reminders every 3 days.
+  signed copy with a signature certificate. Reminders only when staff press the button.
 - **Files**: private uploads both ways (Vercel Blob, private store).
 - **Billing**: invoices with due/overdue states, Pay now (Stripe Checkout when
-  `STRIPE_SECRET_KEY` is set, else any pay link), auto-mark paid via webhook,
-  reminders when due soon or overdue.
+  `STRIPE_SECRET_KEY` is set, else any pay link), auto-mark paid via webhook.
 - **Requests**: "Request a change" with priority, threaded replies, status.
 - **Results**: monthly report (visitors, leads, uptime, speed, trend lines),
   care plan with hours meter, "What we could build next" ideas with one-click
@@ -40,8 +39,8 @@ milestones, delivery date with reasons, tasks, weekly updates, audit log.
 - **Email**: branded emails for every step via Resend (portal@skoxsoftware.com).
 
 ### Phase 3, slice 1 (2026-09-13)
-- **Friday recap email** per client person and project (skipped when there's
-  nothing new and nothing waiting).
+- **Friday recap email**: removed 2026-12-25. The portal never emails clients on
+  a timer.
 - **Email preferences** page (click your email in the top bar).
 - **Kickoff checklist**: every new project starts with logo/brand files,
   access, and content as client to-dos.
@@ -62,7 +61,7 @@ milestones, delivery date with reasons, tasks, weekly updates, audit log.
 See [ONBOARDING.md](ONBOARDING.md). One email starts it; the agreement and
 deposit come first; a calm, animated setup (vision card, call recap to
 confirm, tailored project brief, brand studio with live preview, access
-checklist, kickoff agenda); skipped steps become to-dos; reminders and staff
+checklist, kickoff agenda); skipped steps become to-dos; staff
 alerts; the printable project brief; launch dates "set at kickoff" until
 confirmed.
 

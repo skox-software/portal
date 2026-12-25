@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { companyFromEmail, lines, questionsFor } from "./onboarding-content.ts";
-import { canSkip, isComplete, neighbours, nextStep, progress, shouldRemind, stepsFor } from "./onboarding-flow.ts";
+import { canSkip, isComplete, neighbours, nextStep, progress, stepsFor } from "./onboarding-flow.ts";
 
 const withAgreement = stepsFor({ hasAgreement: true });
 const without = stepsFor({ hasAgreement: false });
@@ -42,16 +42,6 @@ test("neighbours give back/next navigation", () => {
   assert.deepEqual(neighbours("welcome", without), { prev: null, next: "you" });
   assert.deepEqual(neighbours("welcome", withAgreement), { prev: null, next: "agreement" });
   assert.equal(neighbours("kickoff", without).next, null);
-});
-
-test("reminders: two idle days, three days apart, never more than three", () => {
-  const now = new Date("2026-09-20T12:00:00Z");
-  const base = { status: "in_progress", createdAt: new Date("2026-09-10T00:00:00Z"), lastRemindedAt: null, remindersSent: 0 };
-  assert.equal(shouldRemind({ ...base, lastActivityAt: new Date("2026-09-19T12:00:00Z") }, now), false, "active yesterday");
-  assert.equal(shouldRemind({ ...base, lastActivityAt: new Date("2026-09-17T12:00:00Z") }, now), true);
-  assert.equal(shouldRemind({ ...base, lastActivityAt: null, lastRemindedAt: new Date("2026-09-19T00:00:00Z") }, now), false, "reminded recently");
-  assert.equal(shouldRemind({ ...base, lastActivityAt: null, remindersSent: 3 }, now), false);
-  assert.equal(shouldRemind({ ...base, status: "completed", lastActivityAt: null }, now), false);
 });
 
 test("questions are tailored by project type and always include the core brief", () => {

@@ -1,3 +1,5 @@
+import { BRAND } from "./brand.ts";
+
 /**
  * Cold outreach goes out from its own subdomain (verified in Resend), so spam
  * can be managed separately from transactional mail. Reputation isolation
@@ -47,10 +49,8 @@ export function signedByOther(body: string, sender: OutreachSender) {
   return Object.values(KNOWN_SENDERS).find((k) => k.name !== sender.name && body.includes(k.name))?.name ?? null;
 }
 export const SKOX_WEBSITE = "https://gounbusy.com";
-/** The wordmark for email (480×84 PNG; Gmail drops SVG), shown at 120×21. */
+/** The logo for email (480×116 PNG; Gmail drops SVG), shown at 120×29. */
 const SKOX_LOGO = `${SKOX_WEBSITE}/email/unbusy-logo.png`;
-const SKOX_INK = "#1c201d";
-const SKOX_AMBER = "#e4a907";
 export const OPT_OUT_LINE = "Not interested? Reply 'no thanks' or use this link and we won't email you again";
 
 const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -59,21 +59,21 @@ const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "
 const PREVIEW_LINE = /^https:\/\/previews\.(?:skoxsoftware|gounbusy)\.com\/[^\s<>]*$/i;
 
 /**
- * A preview link becomes a SKOX-amber button with the domain under it: no
+ * A preview link becomes a blue UnBusy button with the domain under it: no
  * long address to squint at, and the real domain in plain sight so it
  * doesn't read as a disguised link. Tables and inline styles so it renders
  * in Outlook too.
  */
 function previewButton(url: string) {
   const href = escapeHtml(url);
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px"><tr><td style="background:${SKOX_AMBER};border-radius:999px">`
-    + `<a href="${href}" style="display:inline-block;padding:13px 24px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;line-height:1.2;color:${SKOX_INK};text-decoration:none;border-radius:999px">View your website preview &rarr;</a>`
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px"><tr><td style="background:${BRAND.blue};border-radius:999px">`
+    + `<a href="${href}" style="display:inline-block;padding:13px 24px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:999px">View your website preview &rarr;</a>`
     + `</td></tr></table><span style="font-size:12px;color:#80868b">${escapeHtml(new URL(url).host)}</span>`;
 }
 
 /**
  * In a preview email (the lead asked for it), the signature's last line
- * ("skoxsoftware.com") becomes the SKOX wordmark, linked to the site. Cold
+ * ("skoxsoftware.com") becomes the UnBusy logo, linked to the site. Cold
  * first emails stay image-free, which keeps them out of spam folders.
  */
 const SIGNATURE_SITE = /^\s*(?:skoxsoftware|gounbusy)\.com\s*$/i;
